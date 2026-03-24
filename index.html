@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>رضوى 🦋</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300;1,600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- ============================================================
+    SPLASH — شاشة الدخول السينمائية
+    دي أول حاجة بتظهر — شاشة سوداء مع نص يتكشف ببطء
+    ============================================================ -->
+  <div id="splash">
+    <canvas id="particles"></canvas>
+    <div class="splash-inner">
+      <p class="splash-line s1"> في ناس وجودهم في حياتنا زي النجوم</p>
+      <p class="splash-line s2"> بينوروا الأيام الضلمة بضحكتهم</p>
+      <p class="splash-line s3 ">وانتي النجمة اللي بتنور أيامي</p>
+      <div class="splash-divider"></div>
+      <button class="open-btn" id="openBtn">
+        <span class="btn-text">افتحي هديتك</span>
+        <span class="btn-star">✦</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ستارة الانتقال -->
+  <div id="curtainL" class="curtain cL"></div>
+  <div id="curtainR" class="curtain cR"></div>
+
+  <!-- ============================================================
+    MAIN — الموقع الكامل
+    ============================================================ -->
+  <main id="mainSite" class="hidden">
+
+    <!-- ==================== HERO ==================== -->
+    <section id="hero">
+      <canvas id="confetti-canvas"></canvas>
+      <div id="bgB" class="bg-butterflies" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <p class="hero-eyebrow">✦ عيد ميلاد سعيد ✦</p>
+        <h1 class="hero-name">RoRo</h1>
+        <p class="hero-sub">كل سنة وانتِ فى حياتنا</p>
+      </div>
+      <button class="scroll-cta" onclick="document.getElementById('message-section').scrollIntoView({behavior:'smooth'})">
+        <span>↓</span>
+      </button>
+    </section>
+
+    <!-- ==================== MESSAGE ====================
+      ✏️ عدّلي النص جوه .msg-body
+    ============================================================ -->
+    <section id="message-section" class="section">
+      <p class="sec-tag reveal">💌 كلام من القلب</p>
+      <div class="msg-frame reveal">
+        <span class="msg-q">&ldquo;</span>
+          <p class="msg-body">
+      يا رورو<br/><br/>
+
+      كل سنة وانتي الصداع اللطيف في يومي، والكتف اللي بسند عليه لما الدنيا بتكلكع.<br/><br/>
+
+      صداقتنا دي رزق، بنضحك فيها على نفس الحاجات الهبلة ونفهم بعض من غير ما نتكلم.<br/><br/>
+
+      ربنا يديمك في حياتي سنة ورا سنة، ونفضل دايماً بنكبر سوا ونحقق كل اللي بنحلم بيه.<br/><br/>
+
+      بكل الضحك والمحبة 🦋
+    </p>
+      </div>
+    </section>
+
+    <!-- ==================== TIMELINE ====================
+      ✏️ كل .tl-item = ذكرى — عدّلي .tl-year | .tl-title | .tl-desc
+         لإضافة ذكرى: انسخي block كامل وعدّليه
+    ============================================================ -->
+    <section id="timeline-section" class="section s-alt">
+      <p class="sec-tag reveal">🕰️ ذكرياتنا</p>
+      <div class="tl">
+
+        <div class="tl-item reveal">
+          <span class="tl-pin">🦋</span>
+          <div class="tl-card">
+            <span class="tl-yr">2021</span>
+            <h3 class="tl-t">أول ما اتعرفنا</h3>
+            <p class="tl-d">اللحظة دي كنتى شيفانى هبله واسماء تاجره اعضاء😂😂 </p>
+          </div>
+        </div>
+
+        <div class="tl-item reveal">
+          <span class="tl-pin">🌸</span>
+          <div class="tl-card">
+            <span class="tl-yr">2021-2026</span>
+            <h3 class="tl-t">أحلى رحلة مع بعض</h3>
+            <p class="tl-d">ضحكنا وكانت أجمل ذكرى في بالي لحد دلوقتي 💕</p>
+          </div>
+        </div>
+
+        <div class="tl-item reveal">
+          <span class="tl-pin">⭐</span>
+          <div class="tl-card">
+            <span class="tl-yr">2022-♾️</span>
+            <h3 class="tl-t">وقفتِ جنبي</h3>
+            <p class="tl-d">في أصعب وقت، كنتِ موجودة — وده مش هنساه أبدًا 💛</p>
+          </div>
+        </div>
+
+        <div class="tl-item reveal">
+          <span class="tl-pin">🎂</span>
+          <div class="tl-card">
+            <span class="tl-yr">اليوم 🎉</span>
+            <h3 class="tl-t">عيد ميلادك</h3>
+            <p class="tl-d">وهنكمل نكتب أجمل الذكريات مع بعض 🦋</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== PHOTOS ====================
+      ✏️ عشان تضيفي صورة:
+         1. حطي الصورة في فولدر "photos"
+         2. شيلي الـ .ph-placeholder
+         3. حطي مكانه: <img src="photos/اسم.jpg" alt="وصف">
+    ============================================================ -->
+    <section id="photos-section" class="section">
+      <p class="sec-tag reveal">📸 لحظاتنا</p>
+      <div class="pg">
+
+        <div class="pi pi-big reveal">
+          <img src="./img/IMG-20250220-WA0115.jpg" alt="ذكرى 1">
+        </div>
+
+        <div class="pi reveal">
+          <img src="./img/IMG-20250220-WA0079.jpg" alt="ذكرى 2">
+        </div>
+
+        <div class="pi reveal">
+          <img src="./img/IMG-20250220-WA0111.jpg" alt="ذكرى 3">
+        </div>
+
+        <div class="pi reveal">
+          <img src="./img/33.jpeg" alt="ذكرى 4">
+        </div>
+
+        <div class="pi reveal">
+          <img src="./img/WhatsApp Image 2026-03-25 at 12.54.41 AM.jpeg" alt="ذكرى 5">
+        </div>
+
+        <div class="pi pi-big reveal">
+          <img src="./img/WhatsApp Image 2026-03-25 at 12.54.45 AM.jpeg" alt="ذكرى 6">
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== VIDEOS ====================
+      ✏️ طريقة 1 — فيديو من جهازك:
+           <video controls playsinline>
+             <source src="videos/video1.mp4" type="video/mp4">
+           </video>
+      ✏️ طريقة 2 — يوتيوب:
+           <iframe src="https://www.youtube.com/embed/VIDEO_ID" allowfullscreen></iframe>
+    ============================================================ -->
+    <section id="videos-section" class="section s-alt">
+      <p class="sec-tag reveal">🎬 فيديوهاتنا</p>
+      <div class="vg">
+
+        <div class="vi reveal">
+          <!-- <div class="v-placeholder"><span class="v-play">▶</span></div> -->
+          <video controls playsinline><source src="./img/VID_108770517_140227_666.mp4" type="video/mp4"></video>
+        </div>
+
+        <div class="vi reveal">
+          <!-- <div class="v-placeholder"><span class="v-play">▶</span></div> -->
+          <video controls playsinline><source src="./img/2.mp4" type="video/mp4"></video>
+        </div>
+
+        <div class="vi reveal">
+          <!-- <div class="v-placeholder"><span class="v-play">▶</span></div> -->
+          <video controls playsinline><source src="./img/3.mp4" type="video/mp4"></video>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== WISHES ====================
+      ✏️ عدّلي النص في كل .w-text
+    ============================================================ -->
+    <section id="wishes-section" class="section">
+      <p class="sec-tag reveal">✨ أمنياتنا</p>
+      <div class="wl">
+        <div class="wi reveal"><span class="w-n">01</span><span class="w-text"> زوج صالح💛</span></div>
+        <div class="wi reveal"><span class="w-n">02</span><span class="w-text">صحة وسعادة دايمة 💛</span></div>
+        <div class="wi reveal"><span class="w-n">03</span><span class="w-text">كل أحلامك تتحقق 🌸</span></div>
+        <div class="wi reveal"><span class="w-n">04</span><span class="w-text">حياة مليانة ألوان وفرح 🦋</span></div>
+        <div class="wi reveal"><span class="w-n">05</span><span class="w-text">نجاح فوق التوقعات ⭐</span></div>
+        <div class="wi reveal"><span class="w-n">06</span><span class="w-text">كل سنة وانتِ أحلى وأقوى 🎀</span></div>
+        <div class="wi reveal"><span class="w-n">07</span><span class="w-text"> زوج صالح تاني علشان نأكد على المعلومه😂👀</span></div>
+      </div>
+      <div class="finale reveal">
+        <p class="fin-line">كل سنة وانتِ منوره حياتنا يا رورو 🦋</p>
+        <button class="cel-btn" onclick="celebrate()">اضغطي تاني🎉</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Lightbox -->
+  <div id="lb" onclick="closeLb()">
+    <span class="lb-x">✕</span>
+    <!-- <img id="lb-img" src="./img/IMG-20250220-WA0111.jpg" alt="" /> -->
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
